@@ -18,6 +18,20 @@ check_wsl() {
     return 1
 }
 
+setup_ssh_sk_helper() {
+    local helper
+    for helper in \
+      "/mnt/c/Program Files/OpenSSH/ssh-sk-helper.exe" \
+      "/mnt/c/Windows/System32/OpenSSH/ssh-sk-helper.exe"
+    do
+        if [ -x "${helper}" ]; then
+            export SSH_SK_HELPER=${helper}
+            #echo "SSH_SK_HELPER=${helper}" >&2
+            break
+        fi
+    done
+}
+
 find_ssh_agent() {
     umask 077
     if [ ! -d ~/.ssh_agent ]; then
@@ -112,6 +126,7 @@ add_id() {
 
 wsl_startup() {
     setup_ssh_agent
+    setup_ssh_sk_helper
     setup_display
     mount_winhome_fs "${WINUSER}"
 }
