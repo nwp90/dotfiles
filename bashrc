@@ -19,8 +19,6 @@ for BIN in ${HOME}/.local/bin ${HOME}/bin ; do
   [ -d "${BIN}" ] || continue
   [[ ":${PATH}:" == *":${BIN}:"* ]] || PATH=${BIN}:${PATH}
 done
-# something also sets up ~/.local/bin with an env file
-#. "$HOME/.local/bin/env"
 
 if [ -d ~/go ]; then
   for BIN in ${HOME}/go/bin /usr/local/go/bin ; do
@@ -34,8 +32,9 @@ if [ -f ~/.cargo/env ]; then
 fi
 
 if [ -e ~/.volta ]; then
-    PATH="$VOLTA_HOME/bin:$PATH"
     export VOLTA_HOME="$HOME/.volta"
+    [[ ":${PATH}:" == *":${VOLTA_HOME}:"* ]] || PATH=${VOLTA_HOME}:${PATH}
+    PATH="$VOLTA_HOME/bin:$PATH"
 fi
 
 export HGMERGE=/usr/bin/meld
@@ -248,3 +247,11 @@ fi
 [ -e ~/.projectdiscovery ] && . ~/.projectdiscovery
 
 export UV_NATIVE_TLS=true
+
+# Slows terminal startup too much
+#
+#if [ -z "$(which ksm)" ] || [ -z "$(which jira-as)" ]; then
+#  echo "ksm or jira-as missing, not setting up JIRA API token"
+#else
+#  export JIRA_API_TOKEN=$(ksm secret get --raw -q '$.fields [ ?(@.type == 'password') ].value[0]' --json -t "Atlassian")
+#fi
