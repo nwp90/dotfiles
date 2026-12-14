@@ -246,7 +246,8 @@ fi
 
 [ -e ~/.projectdiscovery ] && . ~/.projectdiscovery
 
-export UV_NATIVE_TLS=true
+#export UV_NATIVE_TLS=true
+export UV_SYSTEM_CERTS=true
 
 # Slows terminal startup too much
 #
